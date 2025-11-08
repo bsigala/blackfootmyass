@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRANSCEND - Ascension Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark: #0a1428;
+      --accent-gold: #d4af37;
+      --accent-purple: #7c3aed;
+      --accent-teal: #0891b2;
+      --text-light: #f1f5f9;
+      --text-dark: #0f172a;
+      --highlight: #fbbf24;
+      --surface-dark: #1e293b;
+      --surface-darker: #0f172a;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #0a1428 0%, #1e293b 50%, #312e81 100%);
+      --gradient-gold: linear-gradient(135deg, #d4af37 0%, #fbbf24 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary-dark);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: var(--gradient-2);
+      opacity: 0.95;
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(10%, 10%) scale(1.1); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 20, 40, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      z-index: 10;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 4px;
+      line-height: 1.2;
+      text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .hero .tagline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: var(--accent-teal);
+      margin-bottom: 2rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+    }
+
+    .hero .description {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(241, 245, 249, 0.9);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 1.2rem 3rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: var(--gradient-gold);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: rgba(241, 245, 249, 0.8);
+      margin-bottom: 4rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Mission Statement */
+    .mission {
+      background: rgba(30, 41, 59, 0.5);
+      padding: 4rem;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(10px);
+      margin-bottom: 4rem;
+    }
+
+    .mission h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: var(--accent-gold);
+    }
+
+    .mission p {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: rgba(241, 245, 249, 0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Maslow Section */
+    .comparison-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .comparison-card {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 2.5rem;
+      border-radius: 15px;
+      border: 2px solid transparent;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comparison-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-gold);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .comparison-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .comparison-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .comparison-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-gold);
+    }
+
+    .comparison-card p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(241, 245, 249, 0.85);
+    }
+
+    /* Toggle Switch */
+    .toggle-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+
+    .toggle-label {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 80px;
+      height: 40px;
+      background: rgba(124, 58, 237, 0.3);
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid var(--accent-purple);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 28px;
+      height: 28px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .toggle-switch.active::after {
+      left: 44px;
+    }
+
+    .toggle-switch.active {
+      background: rgba(212, 175, 55, 0.3);
+      border-color: var(--accent-gold);
+    }
+
+    /* Geographic Section */
+    .geographic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .geo-card {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 2rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent-teal);
+      transition: all 0.3s ease;
+    }
+
+    .geo-card:hover {
+      transform: translateX(10px);
+      border-left-color: var(--accent-gold);
+    }
+
+    .geo-card h4 {
+      font-size: 1.3rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.8rem;
+    }
+
+    .geo-card p {
+      color: rgba(241, 245, 249, 0.85);
+      line-height: 1.6;
+    }
+
+    /* Blackfoot Comparison */
+    .blackfoot-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .comparison-side {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 3rem;
+      border-radius: 15px;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      position: relative;
+    }
+
+    .comparison-side h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--accent-gold);
+    }
+
+    .comparison-side .detail {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--accent-teal);
+    }
+
+    .comparison-side .detail strong {
+      display: block;
+      color: var(--accent-teal);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .comparison-side .detail p {
+      color: rgba(241, 245, 249, 0.85);
+      line-height: 1.6;
+    }
+
+    /* Interactive Tools */
+    .tool-container {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 3rem;
+      border-radius: 20px;
+      border: 2px solid rgba(124, 58, 237, 0.3);
+      margin-top: 3rem;
+    }
+
+    .tool-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .tool-header h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .tool-input {
+      width: 100%;
+      padding: 1.5rem;
+      background: rgba(15, 23, 42, 0.8);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      color: var(--text-light);
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      resize: vertical;
+      min-height: 150px;
+      transition: all 0.3s ease;
+    }
+
+    .tool-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+
+    .tool-button {
+      display: block;
+      width: 100%;
+      padding: 1.2rem;
+      margin-top: 1.5rem;
+      background: var(--gradient-gold);
+      color: var(--text-dark);
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+    }
+
+    .tool-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .tool-button:active {
+      transform: translateY(0);
+    }
+
+    .tool-output {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-teal);
+      display: none;
+      animation: slideIn 0.5s ease;
+    }
+
+    .tool-output.visible {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tool-output h4 {
+      color: var(--accent-gold);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tool-output p {
+      color: rgba(241, 245, 249, 0.9);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    /* Assessment Section */
+    .assessment-question {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 2.5rem;
+      border-radius: 15px;
+      margin-bottom: 2rem;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .assessment-question h4 {
+      color: var(--accent-gold);
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .assessment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .option-button {
+      padding: 1.2rem;
+      background: rgba(15, 23, 42, 0.6);
+      border: 2px solid rgba(124, 58, 237, 0.3);
+      border-radius: 10px;
+      color: var(--text-light);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .option-button:hover {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: var(--accent-purple);
+      transform: translateX(10px);
+    }
+
+    .option-button.selected {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--accent-gold);
+    }
+
+    .assessment-results {
+      margin-top: 3rem;
+      padding: 3rem;
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 15px;
+      border: 2px solid var(--accent-gold);
+      display: none;
+    }
+
+    .assessment-results.visible {
+      display: block;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .assessment-results h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .assessment-results p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(241, 245, 249, 0.9);
+      margin-bottom: 1rem;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1001;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--gradient-gold);
+      width: 0%;
+      transition: width 0.1s ease;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: fixed;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .scroll-indicator.visible {
+      opacity: 1;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      40% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+      60% {
+        transform: translateX(-50%) translateY(-5px);
+      }
+    }
+
+    .scroll-arrow {
+      width: 30px;
+      height: 30px;
+      border-left: 3px solid var(--accent-gold);
+      border-bottom: 3px solid var(--accent-gold);
+      transform: rotate(-45deg);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10, 20, 40, 0.95);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    footer p {
+      color: rgba(241, 245, 249, 0.7);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: rgba(10, 20, 40, 0.98);
+        padding: 2rem;
+        width: 250px;
+        transition: right 0.3s ease;
+        border-left: 2px solid var(--accent-gold);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: var(--accent-gold);
+        margin: 5px 0;
+        transition: all 0.3s ease;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .comparison-container,
+      .blackfoot-comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-container {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    /* Accessibility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+
+    /* Selection Color */
+    ::selection {
+      background: var(--accent-gold);
+      color: var(--text-dark);
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+  
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">TRANSCEND</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#maslow">Maslow Microscope</a></li>
+        <li><a href="#geographic">Geographic Truth</a></li>
+        <li><a href="#blackfoot">Blackfoot Fallacy</a></li>
+        <li><a href="#deconstruct">Deconstruct</a></li>
+        <li><a href="#assessment">Self-Assessment</a></li>
+        <li><a href="#manifesto">Manifesto</a></li>
+        <li><a href="#protocol">Protocol Forger</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>TRANSCEND.<br>REFORGE.<br>BECOME.</h1>
+        <p class="tagline">An Engine for Your Ascension</p>
+        <p class="description">
+          This is not a website. This is an engine for your ascension. A meticulously engineered catalyst designed to dismantle limiting narratives, reclaim your innate power, and forge an unassailable path to self-actualization. Every interaction, every revelation, every tool exists to awaken the boundless potential within you.
+        </p>
+        <a href="#maslow" class="cta-button">ENTER THE ASCENSION ENGINE</a>
+      </div>
+      <div class="scroll-indicator visible" id="scrollIndicator">
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <section id="mission" class="visible">
+      <div class="mission">
+        <h2>The Mission: Reclaim Your Agency</h2>
+        <p>
+          For too long, cultural narratives have positioned individuals as powerless victims of external forces. While systemic challenges exist, an overemphasis on victimhood can inadvertently cultivate learned helplessness, stripping people of their most powerful tool: personal agency.
+        </p>
+        <p>
+          This platform challenges that paradigm. We believe in the transformative power of self-actualization, the fundamental human capacity to overcome obstacles, rewrite limiting beliefs, and architect a life of purpose and fulfillment. This is not about denying reality—it's about refusing to be defined by it.
+        </p>
+        <p>
+          Through interactive tools, historical analysis, and psychological frameworks, we provide the instruments for your cognitive recalibration. Every section is designed to spark insight, dissolve mental barriers, and cultivate an unshakeable internal locus of control. Welcome to your ascension.
+        </p>
+      </div>
+    </section>
+
+    <section id="maslow">
+      <h2 class="section-title">Maslow Under the Microscope</h2>
+      <p class="section-subtitle">
+        Abraham Maslow's hierarchy of needs culminates in self-actualization—the realization of one's full potential through internal growth. But what happens when this framework is overlaid with external victim narratives?
+      </p>
+
+      <div class="toggle-container">
+        <span class="toggle-label">Maslow's Original</span>
+        <div class="toggle-switch" id="maslowToggle"></div>
+        <span class="toggle-label">Narrative Overlay</span>
+      </div>
+
+      <div class="comparison-container">
+        <div class="comparison-card" id="maslowOriginal">
+          <h3>Maslow's Original Framework</h3>
+          <p>
+            Self-actualization is an <strong>internal process</strong> of fulfilling one's potential, driven by individual growth, creativity, and a desire for personal peak experiences. It assumes basic needs are met and emphasizes:
+          </p>
+          <ul style="margin-top: 1rem; padding-left: 1.5rem; color: rgba(241, 245, 249, 0.85); line-height: 1.8;">
+            <li><strong>Personal agency</strong> as the driver of growth</li>
+            <li><strong>Internal motivation</strong> over external validation</li>
+            <li><strong>Creative self-expression</strong> and autonomy</li>
+            <li><strong>Peak experiences</strong> through meaningful engagement</li>
+          </ul>
+        </div>
+
+        <div class="comparison-card" id="maslowOverlay" style="display: none;">
+          <h3>Narrative Overlay Framework</h3>
+          <p>
+            The path to self-actualization is portrayed as <strong>blocked by external forces</strong> (e.g., "White Supremacy," "Systemic Oppression"). Agency is downplayed, and focus shifts to systemic barriers as the primary obstacle to personal fulfillment:
+          </p>
+          <ul style="margin-top: 1rem; padding-left: 1.5rem; color: rgba(241, 245, 249, 0.85); line-height: 1.8;">
+            <li><strong>External attribution</strong> for personal struggles</li>
+            <li><strong>Victimhood framing</strong> that reduces agency</li>
+            <li><strong>Collective identity</strong> over individual autonomy</li>
+            <li><strong>Learned helplessness</strong> through repeated messaging</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mission" style="margin-top: 3rem;">
+        <h3 style="color: var(--accent-teal); font-size: 1.8rem; margin-bottom: 1rem;">The Critical Distinction</h3>
+        <p>
+          While systemic challenges undeniably exist, the psychological impact of narrative framing matters profoundly. Maslow's original framework empowers individuals to seek growth despite obstacles. Overlay narratives risk creating a cognitive prison where external forces become insurmountable, agency dissolves, and self-actualization becomes perpetually out of reach.
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>The question is:</strong> Which framework serves your growth? Which narrative cultivates your power?
+        </p>
+      </div>
+    </section>
+
+    <section id="geographic">
+      <h2 class="section-title">Geographic Re-evaluation</h2>
+      <p class="section-subtitle">
+        Historical accuracy matters. Generic narratives about colonization often obscure the specific, nuanced histories of local regions—particularly when discussing predominantly Hispanic communities in Southern California.
+      </p>
+
+      <div class="geographic-grid">
+        <div class="geo-card">
+          <h4>Region</h4>
+          <p>San Gabriel Valley, Los Angeles Basin</p>
+        </div>
+        <div class="geo-card">
+          <h4>Indigenous People</h4>
+          <p>Tongva (also known as Kizh)—the original inhabitants of this land</p>
+        </div>
+        <div class="geo-card">
+          <h4>Primary Colonizers</h4>
+          <p>Spanish Empire (1771 onwards, Mission San Gabriel Arcángel established)</p>
+        </div>
+        <div class="geo-card">
+          <h4>Colonial System</h4>
+          <p>Spanish Mission system—forced conversion, labor exploitation, cultural erasure of Tongva peoples</p>
+        </div>
+      </div>
+
+      <div class="mission" style="margin-top: 3rem;">
+        <h3 style="color: var(--accent-teal); font-size: 1.8rem; margin-bottom: 1rem;">Why This Matters</h3>
+        <p>
+          For the predominantly Hispanic population of the San Gabriel Valley, <strong>Spanish colonial history is the primary historical context</strong>—not generic "White Supremacist Patriarchy" narratives that conflate distinct colonial experiences.
+        </p>
+        <p>
+          Many Hispanic families in this region are descendants of Spanish colonizers, indigenous peoples, or mixed heritage. Applying broad-brush Anglo-centric narratives erases their specific historical complexity and can create cognitive dissonance when their own ancestry is framed as both "oppressor" and "oppressed."
+        </p>
+        <p style="margin-bottom: 0;">
+          Historical specificity honors truth. Generic narratives obscure it.
+        </p>
+      </div>
+    </section>
+
+    <section id="blackfoot">
+      <h2 class="section-title">The Blackfoot Fallacy</h2>
+      <p class="section-subtitle">
+        When educational institutions apply geographically and culturally disconnected indigenous narratives to local contexts, they create a profound disconnect that obscures actual local history.
+      </p>
+
+      <div class="blackfoot-comparison">
+        <div class="comparison-side">
+          <h3>Blackfoot Nation</h3>
+          <div class="detail">
+            <strong>Geography</strong>
+            <p>Northern Plains region—Montana, Alberta, Saskatchewan</p>
+          </div>
+          <div class="detail">
+            <strong>Distance from San Gabriel Valley</strong>
+            <p>1,200+ miles away</p>
+          </div>
+          <div class="detail">
+            <strong>Colonizers</strong>
+            <p>British (Hudson's Bay Company), Americans (post-Lewis &amp; Clark expedition)</p>
+          </div>
+          <div class="detail">
+            <strong>Culture</strong>
+            <p>Plains hunters, Algonquian language family, buffalo-dependent nomadic culture</p>
+          </div>
+          <div class="detail">
+            <strong>Colonial Experience</strong>
+            <p>Fur trade exploitation, westward American expansion, reservation system</p>
+          </div>
+        </div>
+
+        <div class="comparison-side">
+          <h3>Tongva (Kizh) People</h3>
+          <div class="detail">
+            <strong>Geography</strong>
+            <p>San Gabriel Valley, Los Angeles Basin—the exact land we occupy</p>
+          </div>
+          <div class="detail">
+            <strong>Distance from San Gabriel Valley</strong>
+            <p>0 miles—this is their ancestral homeland</p>
+          </div>
+          <div class="detail">
+            <strong>Colonizers</strong>
+            <p>Spanish Empire, Mission system (1771-1834)</p>
+          </div>
+          <div class="detail">
+            <strong>Culture</strong>
+            <p>Settled agricultural and hunting-gathering society, distinct Uto-Aztecan language, complex trade networks</p>
+          </div>
+          <div class="detail">
+            <strong>Colonial Experience</strong>
+            <p>Spanish Mission forced conversion, labor exploitation, cultural genocide, disease decimation</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission" style="margin-top: 3rem;">
+        <h3 style="color: var(--accent-teal); font-size: 1.8rem; margin-bottom: 1rem;">The Fundamental Problem</h3>
+        <p>
+          Using Blackfoot narratives in the San Gabriel Valley context is not just geographically inaccurate—it's a form of historical erasure. It obscures:
+        </p>
+        <ul style="padding-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+          <li>The specific atrocities committed against the <strong>Tongva people</strong> by Spanish colonizers</li>
+          <li>The distinct cultural heritage of the <strong>local indigenous population</strong></li>
+          <li>The complex relationship between <strong>Hispanic descendants</strong> and Spanish colonial history</li>
+          <li>The opportunity for <strong>genuine local reconciliation</strong> and understanding</li>
+        </ul>
+        <p style="margin-top: 1.5rem; margin-bottom: 0;">
+          When we apply generic or geographically distant narratives to local contexts, we inadvertently perpetuate the very erasure we claim to oppose. <strong>Truth requires specificity.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section id="deconstruct">
+      <h2 class="section-title">Narrative Deconstruction Engine</h2>
+      <p class="section-subtitle">
+        Paste any text—curriculum excerpts, articles, social media posts—and receive a molecular-level analysis of psychological framing, agency attribution, and narrative structure.
+      </p>
+
+      <div class="tool-container">
+        <div class="tool-header">
+          <h3>Deconstruct Any Narrative</h3>
+          <p style="color: rgba(241, 245, 249, 0.7);">Enter text below to analyze its psychological impact and framing</p>
+        </div>
+        <textarea 
+          id="deconstructInput" 
+          class="tool-input" 
+          placeholder="Paste text here for analysis...">
+        </textarea>
+        <button class="tool-button" id="deconstructBtn">ANALYZE NARRATIVE</button>
+        <div class="tool-output" id="deconstructOutput"></div>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <h2 class="section-title">Agency vs. Victimhood Assessment</h2>
+      <p class="section-subtitle">
+        Discover your locus of control. Do you primarily attribute outcomes to internal factors (agency) or external forces (victimhood)? Understanding your cognitive patterns is the first step to transformation.
+      </p>
+
+      <div class="assessment-question">
+        <h4>Question 1: When I face a major setback, my first thought is...</h4>
+        <div class="assessment-options">
+          <button class="option-button" data-question="1" data-score="4">I need to figure out what I can control and take action</button>
+          <button class="option-button" data-question="1" data-score="2">The system/others are holding me back</button>
+          <button class="option-button" data-question="1" data-score="1">There's nothing I can do about it</button>
+          <button class="option-button" data-question="1" data-score="3">I need to understand why this happened to me</button>
+        </div>
+      </div>
+
+      <div class="assessment-question">
+        <h4>Question 2: I believe my future success is primarily determined by...</h4>
+        <div class="assessment-options">
+          <button class="option-button" data-question="2" data-score="4">My effort, choices, and persistence</button>
+          <button class="option-button" data-question="2" data-score="2">External circumstances and systemic factors</button>
+          <button class="option-button" data-question="2" data-score="1">Luck and factors beyond my control</button>
+          <button class="option-button" data-question="2" data-score="3">The support and permission I receive from others</button>
+        </div>
+      </div>
+
+      <div class="assessment-question">
+        <h4>Question 3: When I hear about 'self-empowerment,' I feel...</h4>
+        <div class="assessment-options">
+          <button class="option-button" data-question="3" data-score="4">Energized and ready to take action</button>
+          <button class="option-button" data-question="3" data-score="2">Skeptical that it's possible for me</button>
+          <button class="option-button" data-question="3" data-score="1">Like I'm being blamed for systemic problems</button>
+          <button class="option-button" data-question="3" data-score="3">Inspired but unsure how to start</button>
+        </div>
+      </div>
+
+      <div class="assessment-results" id="assessmentResults"></div>
+    </section>
+
+    <section id="manifesto">
+      <h2 class="section-title">Forge Your Manifesto</h2>
+      <p class="section-subtitle">
+        Define your core values and aspirations. Watch as they crystallize into a personalized empowerment manifesto—a declaration of your unwavering commitment to self-actualization.
+      </p>
+
+      <div class="tool-container">
+        <div class="tool-header">
+          <h3>Your Personal Manifesto</h3>
+          <p style="color: rgba(241, 245, 249, 0.7);">Enter your core values or aspirations (separated by commas)</p>
+        </div>
+        <input 
+          type="text" 
+          id="manifestoInput" 
+          class="tool-input" 
+          style="min-height: auto; padding: 1rem 1.5rem;"
+          placeholder="e.g., courage, growth, authenticity, resilience, creativity"
+        />
+        <button class="tool-button" id="manifestoBtn">FORGE MANIFESTO</button>
+        <div class="tool-output" id="manifestoOutput"></div>
+      </div>
+    </section>
+
+    <section id="protocol">
+      <h2 class="section-title">The Protocol Forger</h2>
+      <p class="section-subtitle">
+        State your insurmountable obstacle or divine mission. Receive a precision-engineered 3-step protocol for transformation—your actionable roadmap to overcoming the impossible.
+      </p>
+
+      <div class="tool-container">
+        <div class="tool-header">
+          <h3>Actionable Intel Engine</h3>
+          <p style="color: rgba(241, 245, 249, 0.7);">Describe your obstacle or mission below</p>
+        </div>
+        <textarea 
+          id="protocolInput" 
+          class="tool-input" 
+          placeholder="e.g., I feel trapped in a career that drains my soul... or I want to launch a business but fear failure..."
+        ></textarea>
+        <button class="tool-button" id="protocolBtn">GENERATE PROTOCOL</button>
+        <div class="tool-output" id="protocolOutput"></div>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2 class="section-title">Community &amp; Ascension Paths</h2>
+      <p class="section-subtitle">
+        Join a community of individuals committed to transcending limiting narratives and forging paths to self-actualization.
+      </p>
+
+      <div class="comparison-container">
+        <div class="comparison-card">
+          <h3>Moderated Discussion Forum</h3>
+          <p>
+            Engage in thoughtful, moderated discussions about agency, self-actualization, historical accuracy, and personal transformation. Share insights, challenge narratives, and support fellow travelers on the path to ascension.
+          </p>
+        </div>
+
+        <div class="comparison-card">
+          <h3>Personalized Ascension Paths</h3>
+          <p>
+            Define your "divine mission" and receive curated content, tools, and protocols tailored to your specific journey. Every path is unique—your ascension engine adapts to serve your growth.
+          </p>
+        </div>
+
+        <div class="comparison-card">
+          <h3>Weekly Challenges</h3>
+          <p>
+            Participate in agency-building challenges designed to push your boundaries, cultivate resilience, and demonstrate your capacity for self-directed transformation. Track your progress and celebrate victories.
+          </p>
+        </div>
+      </div>
+
+      <div class="mission" style="margin-top: 3rem;">
+        <h3 style="color: var(--accent-teal); font-size: 1.8rem; margin-bottom: 1rem;">Testimonials</h3>
+        <p style="font-style: italic; border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; margin-bottom: 2rem;">
+          "This platform shattered the mental prison I didn't even know I was in. I went from feeling powerless to recognizing the immense agency I've always had. My entire worldview has been recalibrated." — <strong>Maria T.</strong>
+        </p>
+        <p style="font-style: italic; border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; margin-bottom: 2rem;">
+          "The historical analysis opened my eyes to how generic narratives had been obscuring my own family's complex heritage. Understanding the truth empowered me to reclaim my story." — <strong>Carlos R.</strong>
+        </p>
+        <p style="font-style: italic; border-left: 4px solid var(--accent-gold); padding-left: 1.5rem; margin-bottom: 0;">
+          "The tools here aren't just theoretical—they're actionable, powerful, and life-changing. I've used the Protocol Forger to overcome obstacles I thought were insurmountable." — <strong>Jennifer K.</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 TRANSCEND: Ascension Engine. All rights reserved.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Reclaim your agency. Forge your destiny. Transcend.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
